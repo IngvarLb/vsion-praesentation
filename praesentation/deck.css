@@ -1,0 +1,138 @@
+/* Vsion – Präsentation. Gestaltung wie die Website (../website/css/tokens.css): Zalando Sans, Fibonacci-Reihe, neutral bis auf Orange.
+   Einheit: Die Folie ist 1920 × 1080 Einheiten groß und wächst mit dem Bildschirm (--u). Jede Größe ist eine Zahl der Reihe
+   1 2 3 5 8 13 21 34 55 89 144 233 mal dieser Einheit – auf 60 Zoll sieht die Folie deshalb aus wie auf dem Laptop, nur größer.
+   Farbe: 90 % neutral (Papier, Anthrazit), höchstens 10 % Orange: Bildzeichen, Kapitelziffer, Nummern.
+   Regeln: höchstens fünf Elemente je Folie; Kacheln haben eine stärker gerundete Ecke oben rechts (wie das Gerät am Drehrad). */
+
+:root { --u: min(calc(100vw / 1920), calc(100svh / 1080)); --orange: #E34C2C; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; overscroll-behavior: none; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Zalando Sans", system-ui, sans-serif;
+       font-size: calc(34 * var(--u)); line-height: calc(55 / 34); font-weight: var(--w-text);
+       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+b { font-weight: var(--w-strong); }
+button { font: inherit; color: inherit; }
+
+/* Sprache: Englisch (so stehen die umkreisten Rahmen auf dem Board) oder Deutsch, Taste L wechselt */
+html[lang="en"] .de, html[lang="de"] .en { display: none !important; }
+
+/* ── Folie ──────────────────────────────────────────── */
+.slide { position: relative; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; isolation: isolate; }
+.in { position: absolute; left: 50%; top: 50%; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); transform: translate(-50%, -50%);
+      padding: calc(144 * var(--u)) calc(89 * var(--u)) calc(55 * var(--u)); display: flex; flex-direction: column; gap: calc(34 * var(--u)); }
+.screen--stage { --grund: var(--n-87); }
+html:not([data-dots]) .slide { background: var(--grund, var(--paper)); }
+
+/* Punkteraster und Grund der Folien (dots.js der Website) */
+.dots { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.backs { position: absolute; inset: 0 0 auto 0; z-index: -2; pointer-events: none; }
+.backs > div { position: absolute; left: 0; right: 0; }
+/* Kornfilm über allem */
+body::after { content: ""; position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='233' height='233'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.89' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.89 -0.21'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ── Kopfzeile: Wortmarke links, Folienzähler rechts ── */
+.kopf { position: fixed; z-index: 8; left: 50%; top: 50%; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); transform: translate(-50%, -50%);
+        pointer-events: none; transition: opacity var(--d-base) var(--ease); }
+.kopf > * { position: absolute; top: calc(55 * var(--u)); line-height: 1; }
+.wordmark { left: calc(89 * var(--u)); font-size: calc(34 * var(--u)); font-weight: var(--w-display); font-stretch: 125%; letter-spacing: var(--track-head); white-space: nowrap; }
+[data-wordmark] svg { display: inline-block; height: 0.715em; width: auto; margin-right: 0.02em; vertical-align: baseline; }
+.zaehler { right: calc(89 * var(--u)); top: calc(62 * var(--u)); }
+html[data-folie="film"] .kopf { opacity: 0; }
+
+/* ── Schrift ────────────────────────────────────────── */
+.label, .zaehler { font-size: calc(21 * var(--u)); line-height: calc(34 / 21); font-weight: var(--w-strong); letter-spacing: var(--track-label);
+                   text-transform: uppercase; color: var(--muted); }
+.label b { color: var(--orange); font-weight: var(--w-display); margin-right: 0.618em; }
+h2 { font-size: calc(89 * var(--u)); line-height: 1; font-weight: var(--w-strong); letter-spacing: var(--track-head); }
+.lead { color: var(--muted); max-width: calc(1220 * var(--u)); }
+.display { font-size: calc(233 * var(--u)); line-height: 0.89; font-weight: var(--w-display); font-stretch: 125%; letter-spacing: var(--track-display); white-space: nowrap; }
+.head { flex: none; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.head .lead { margin-top: calc(13 * var(--u)); }
+
+/* ── Bilder: Kacheln im Raster ──────────────────────── */
+.media { flex: 1; min-height: 0; display: grid; gap: calc(21 * var(--u)); grid-auto-rows: minmax(0, 1fr); }
+.media--unten { flex: none; margin-top: auto; }                        /* Reihe mit fester Höhe, steht auf dem unteren Rand */
+.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.t { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--n-97);
+     border-radius: calc(13 * var(--u)) calc(55 * var(--u)) calc(13 * var(--u)) calc(13 * var(--u)); }
+.t img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.t--skizze img { object-fit: contain; mix-blend-mode: multiply; padding: calc(13 * var(--u)); }      /* Skizze: ganz zu sehen, das Papier geht in der Kachel auf */
+.t--ganz img { object-fit: contain; }
+.t--dunkel { background: var(--n-13); }
+.t figcaption, .t .nr { position: absolute; left: calc(13 * var(--u)); font-size: calc(21 * var(--u)); line-height: calc(34 / 21); font-weight: var(--w-strong);
+     background: hsl(0 0% 95% / 0.89); color: var(--ink); padding: 0 calc(13 * var(--u));
+     border-radius: calc(3 * var(--u)) calc(13 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); }
+.t figcaption { bottom: calc(13 * var(--u)); letter-spacing: 0.021em; }
+.t .nr { top: calc(13 * var(--u)); color: var(--orange); font-weight: var(--w-display); min-width: calc(34 * var(--u)); text-align: center; }
+
+/* ── Text in Kacheln ────────────────────────────────── */
+.karte { display: flex; flex-direction: column; gap: calc(13 * var(--u)); padding: calc(34 * var(--u)); }
+.karte ul, .karte ol { display: grid; gap: 0 calc(34 * var(--u)); }
+.karte li { border-top: var(--s-1) solid var(--line); padding-block: calc(3 * var(--u)); line-height: calc(47 / 34); }
+.karte .zwei { grid-template-columns: 1fr 1fr; }
+.karte p { line-height: calc(47 / 34); }
+/* eine Liste allein auf der Folie: groß, in zwei Spalten zu je fünf Zeilen */
+.karte--gross { padding: calc(55 * var(--u)); gap: calc(21 * var(--u)); }
+.karte--gross .spalten { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 calc(55 * var(--u)); }
+.karte--gross li { font-size: calc(55 * var(--u)); line-height: calc(89 / 55); padding-block: calc(8 * var(--u)); }
+.karte--gross li b { display: inline-block; min-width: 1.618em; color: var(--orange); font-weight: var(--w-display); }      /* Inhalt: Kapitelziffer */
+/* eine Aussage je Kachel: Stichwort klein, Satz groß */
+.karte--satz { padding: calc(34 * var(--u)) calc(55 * var(--u)); justify-content: space-between; }
+.karte--satz p:last-child { font-size: calc(55 * var(--u)); line-height: calc(72 / 55); letter-spacing: var(--track-head); font-weight: var(--w-strong); }
+.karte--luft { padding: calc(55 * var(--u)); gap: calc(21 * var(--u)); }
+.karte--luft li { padding-block: calc(13 * var(--u)); line-height: calc(55 / 34); }
+.karte--bild { padding: 0; }
+.karte--bild .over { position: absolute; left: calc(34 * var(--u)); bottom: calc(34 * var(--u)); right: calc(34 * var(--u)); }
+.zeilen li { display: grid; grid-template-columns: 5fr 8fr; gap: calc(21 * var(--u)); align-items: baseline; border-top: var(--s-1) solid var(--line); padding-block: calc(13 * var(--u)); line-height: calc(47 / 34); }
+.zeilen li:last-child { border-bottom: var(--s-1) solid var(--line); }
+.zeilen span { color: var(--muted); }
+.farben { display: flex; gap: calc(13 * var(--u)); margin-top: auto; }
+.farben i { display: block; height: calc(89 * var(--u)); border-radius: calc(5 * var(--u)) calc(21 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)); }
+.geteilt { flex: 1; min-height: 0; display: grid; gap: calc(34 * var(--u)); }
+.geteilt > .text { display: flex; flex-direction: column; gap: calc(34 * var(--u)); min-height: 0; }
+
+/* ── Titel und Film: Bild über die ganze Folie, das Punkteraster liegt darüber ── */
+html[data-dots] .voll { isolation: auto; }
+.voll > img, .voll > video, .voll > canvas.film__blick { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: -2; }
+html:not([data-dots]) .voll > img, html:not([data-dots]) .voll > video { z-index: 0; }
+.film__blick { pointer-events: none; }
+/* Titel: nur die Wortmarke, groß, und eine Zeile darunter */
+.titel .in { justify-content: flex-end; }
+.titel .display { margin-block: auto; font-size: calc(377 * var(--u)); }
+.titel__zeile { display: flex; justify-content: space-between; }
+html[data-folie="titel"] .kopf .wordmark { opacity: 0; }
+.ton { position: absolute; right: calc(89 * var(--u)); bottom: calc(55 * var(--u)); z-index: 3; width: calc(55 * var(--u)); height: calc(55 * var(--u)); display: grid; place-items: center;
+       background: hsl(0 0% 95% / 0.89); color: var(--ink); border: 0; cursor: pointer; opacity: 0.55;
+       border-radius: calc(5 * var(--u)) calc(21 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)); transition: opacity var(--d-fast) var(--ease); }
+.ton:hover { opacity: 1; }
+.ton svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.ton .ton-an { display: none; }
+.ton[aria-pressed="true"] .ton-an { display: inline; }
+.ton[aria-pressed="true"] .ton-aus { display: none; }
+
+/* ── 3D-Baukasten ───────────────────────────────────── */
+.bau > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.bau > canvas:active { cursor: grabbing; }
+.bau .in { pointer-events: none; justify-content: space-between; }
+.bau .in > * { pointer-events: auto; }
+.bau .oben { display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.summary { font-size: calc(21 * var(--u)); line-height: calc(34 / 21); color: var(--muted); text-align: right; }
+.summary b { color: var(--ink); }
+.picker { display: flex; flex-direction: column; gap: calc(13 * var(--u)); min-height: calc(190 * var(--u)); justify-content: flex-end; pointer-events: none !important; }
+.picker__row { display: flex; gap: calc(13 * var(--u)); pointer-events: auto; }
+.pick { flex: 0 0 calc(233 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); padding: calc(21 * var(--u)); text-align: left; cursor: pointer;
+        background: hsl(0 0% 97% / 0.89); color: var(--ink); border: var(--s-2) solid transparent;
+        border-radius: calc(8 * var(--u)) calc(34 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+        font-size: calc(21 * var(--u)); line-height: calc(34 / 21); font-weight: var(--w-strong); transition: border-color var(--d-fast) var(--ease); }
+.pick .drawing { display: block; width: 100%; height: calc(89 * var(--u)); }
+.pick:hover { border-color: var(--n-55); }
+.pick[aria-pressed="true"] { background: var(--n-97); border-color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media print { html { scroll-snap-type: none; } .slide { break-after: page; } body::after, .dots { display: none; } }
