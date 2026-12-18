@@ -116,6 +116,25 @@ html[data-folie="titel"] .kopf .wordmark { opacity: 0; }
 .ton[aria-pressed="true"] .ton-an { display: inline; }
 .ton[aria-pressed="true"] .ton-aus { display: none; }
 
+/* ── Laden ──────────────────────────────────────────── */
+/* Ladebild über der ganzen Seite, bis Bilder und 3D-Modell da sind; dann blendet es aus */
+.lade { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--paper);
+        transition: opacity var(--d-slow) var(--ease), visibility 0s linear var(--d-slow); }
+html[data-geladen] .lade { opacity: 0; visibility: hidden; pointer-events: none; }
+.lade__in { display: flex; flex-direction: column; align-items: center; gap: calc(34 * var(--u)); }
+.lade svg { display: block; height: calc(144 * var(--u)); width: auto; }
+.pixel { display: flex; gap: calc(5 * var(--u)); }
+.pixel i { display: block; width: calc(13 * var(--u)); height: calc(13 * var(--u)); background: var(--n-87); transition: background var(--d-fast) var(--ease); }
+.pixel i.an { background: var(--ink); }
+.pixel i.jetzt { background: var(--orange); }
+.pixel--lauf i { animation: lauf 1597ms var(--ease) infinite; animation-delay: calc(var(--i) * 55ms); }      /* ohne Maß: eine Welle läuft durch */
+@keyframes lauf { 0%, 55%, 100% { background: var(--n-79); } 21% { background: var(--ink); } }
+/* Film: lädt erst, wenn seine Folie aufgeblättert ist; solange steht das Standbild mit der Punktreihe */
+.film__lade { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: none; flex-direction: column; align-items: center;
+              gap: calc(13 * var(--u)); padding: calc(34 * var(--u)) calc(55 * var(--u)); background: hsl(0 0% 95% / 0.89);
+              border-radius: calc(13 * var(--u)) calc(55 * var(--u)) calc(13 * var(--u)) calc(13 * var(--u)); }
+.film[data-laedt] .film__lade { display: flex; }
+
 /* ── 3D-Baukasten ───────────────────────────────────── */
 .bau > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
 .bau > canvas:active { cursor: grabbing; }

@@ -17,7 +17,22 @@
 </head>
 <body>
 
+<!-- Ladebild: steht, bis alle Bilder und das 3D-Modell geladen sind. Erst dann erscheinen die Folien – beim Blättern lädt nichts mehr nach.
+     Der Film lädt nicht mit: er beginnt erst zu laden, wenn seine Folie aufgeblättert wird, und zeigt dabei dieselbe Punktreihe. -->
+<div class="lade" data-lade role="status" aria-live="polite">
+  <div class="lade__in">
+    <svg viewBox="-48.6 3.9 97.2 83.8" aria-hidden="true"><g transform="rotate(-18 0 80)"><path d="M-23,0H-0.1V80H-23A2,2 0 0 1 -25,78V2A2,2 0 0 1 -23,0Z" fill="#E34C2C"/></g><g transform="rotate(18 0 80)"><path d="M0.1,0H4A21,21 0 0 1 25,21V78A2,2 0 0 1 23,80H0.1V0Z" fill="#E34C2C"/></g></svg>
+    <div class="pixel" data-pixel></div>
+    <p class="label"><span class="en">Loading</span><span class="de">Lädt</span> <span data-prozent>0</span> %</p>
+  </div>
+</div>
+<script>
+  // 21 Punkte wie die Länge der Pixelanzeige am Gerät: so viele sind an, wie geladen ist; der nächste ist orange
+  document.querySelectorAll('[data-pixel]').forEach((p) => { for (let i = 0; i < 21; i++) { const e = document.createElement('i'); e.style.setProperty('--i', i); p.append(e); } });
+</script>
+
 <!-- Vsion · Präsentation. Aufbau: Titel, Inhalt, die sieben auf dem Miro-Board umkreisten Abschnitte (1–7), die Idee, der 3D-Baukasten, der Film, nächste Schritte.
+     Beim Öffnen lädt die Seite alle Bilder und das 3D-Modell (Ladebild), der Film lädt erst auf seiner Folie.
      Blättern: Pfeiltasten, Leertaste, Bild auf/ab. F = Vollbild, L = Sprache (Englisch/Deutsch), M = Ton des Films.
      Regel wie auf der Website: je Folie höchstens fünf Elemente. -->
 
@@ -48,27 +63,27 @@
 <section class="slide screen " id="konzeptideen">
   <div class="in">
     <div class="head"><p class="label"><b>1</b><span class="en">Discarded concept</span><span class="de">Verworfenes Konzept</span></p><h2><span class="en">Looking back</span><span class="de">Blick in die Vergangenheit</span></h2></div>
-    <div class="media c4"><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c1.jpg" alt="Skizze 1 zum verworfenen Konzept" loading="lazy"><span class="nr">1</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c2.jpg" alt="Skizze 2 zum verworfenen Konzept" loading="lazy"><span class="nr">2</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c3.jpg" alt="Skizze 3 zum verworfenen Konzept" loading="lazy"><span class="nr">3</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c4.jpg" alt="Skizze 4 zum verworfenen Konzept" loading="lazy"><span class="nr">4</span></figure><figure class="t "><img src="../praesentation/bilder/s1_c5.jpg" alt="Skizze 5 zum verworfenen Konzept" loading="lazy"><span class="nr">5</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c6.jpg" alt="Skizze 6 zum verworfenen Konzept" loading="lazy"><span class="nr">6</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c7.jpg" alt="Skizze 7 zum verworfenen Konzept" loading="lazy"><span class="nr">7</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c8.jpg" alt="Skizze 8 zum verworfenen Konzept" loading="lazy"><span class="nr">8</span></figure></div>
+    <div class="media c4"><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c1.webp" alt="Skizze 1 zum verworfenen Konzept"><span class="nr">1</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c2.webp" alt="Skizze 2 zum verworfenen Konzept"><span class="nr">2</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c3.webp" alt="Skizze 3 zum verworfenen Konzept"><span class="nr">3</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c4.webp" alt="Skizze 4 zum verworfenen Konzept"><span class="nr">4</span></figure><figure class="t "><img src="../praesentation/bilder/s1_c5.webp" alt="Skizze 5 zum verworfenen Konzept"><span class="nr">5</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c6.webp" alt="Skizze 6 zum verworfenen Konzept"><span class="nr">6</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c7.webp" alt="Skizze 7 zum verworfenen Konzept"><span class="nr">7</span></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s1_c8.webp" alt="Skizze 8 zum verworfenen Konzept"><span class="nr">8</span></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="prototyping">
   <div class="in">
     <div class="head"><p class="label"><b>1</b><span class="en">Discarded concept</span><span class="de">Verworfenes Konzept</span></p><h2><span class="en">What we discarded</span><span class="de">Was wir verworfen haben</span></h2></div>
-    <div class="media c3"><figure class="t " style="--pos:50% 40%"><img src="../praesentation/bilder/s1_p1.jpg" alt="Kamera am Arm über dem Tisch, darunter zwei Hände" loading="lazy"></figure><figure class="t " style="--pos:50% 30%"><img src="../praesentation/bilder/s1_p2.jpg" alt="Bildschirm zeigt das Kamerabild" loading="lazy"></figure><figure class="t " style="--pos:50% 55%"><img src="../praesentation/bilder/s1_p3.jpg" alt="Glastisch im Hof" loading="lazy"></figure></div>
+    <div class="media c3"><figure class="t " style="--pos:50% 40%"><img src="../praesentation/bilder/s1_p1.webp" alt="Kamera am Arm über dem Tisch, darunter zwei Hände"></figure><figure class="t " style="--pos:50% 30%"><img src="../praesentation/bilder/s1_p2.webp" alt="Bildschirm zeigt das Kamerabild"></figure><figure class="t " style="--pos:50% 55%"><img src="../praesentation/bilder/s1_p3.webp" alt="Glastisch im Hof"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="sitzmoebel">
   <div class="in">
     <div class="head"><p class="label"><b>2</b><span class="en">New ideas</span><span class="de">Neue Ideen</span></p><h2><span class="en">Finding new ideas</span><span class="de">Neue Ideen finden</span></h2><p class="lead"><span class="en">Sketches to see where to go next.</span><span class="de">Skizzen, um zu sehen, wie es weitergeht.</span></p></div>
-    <div class="media" style="grid-template-columns:repeat(4, minmax(0, 1fr)) minmax(0, 1.272fr); grid-template-rows:repeat(2, minmax(0, 1fr))"><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a3.jpg" alt="Skizze" loading="lazy"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a5.jpg" alt="Skizze" loading="lazy"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a6.jpg" alt="Skizze" loading="lazy"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a7.jpg" alt="Skizze" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s2_b1.jpg" alt="Flexible Sitzmöbel aus Papier vor einem Regal" loading="lazy"><figcaption><span class="en">Reference</span><span class="de">Referenz</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_b2.jpg" alt="Geschwungene Sitzbank aus Papierwaben" loading="lazy"><figcaption><span class="en">Reference</span><span class="de">Referenz</span></figcaption></figure></div>
+    <div class="media" style="grid-template-columns:repeat(4, minmax(0, 1fr)) minmax(0, 1.272fr); grid-template-rows:repeat(2, minmax(0, 1fr))"><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a3.webp" alt="Skizze"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a5.webp" alt="Skizze"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a6.webp" alt="Skizze"></figure><figure class="t t--skizze" style="grid-row:1 / 3"><img src="../praesentation/bilder/s2_a7.webp" alt="Skizze"></figure><figure class="t "><img src="../praesentation/bilder/s2_b1.webp" alt="Flexible Sitzmöbel aus Papier vor einem Regal"><figcaption><span class="en">Reference</span><span class="de">Referenz</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_b2.webp" alt="Geschwungene Sitzbank aus Papierwaben"><figcaption><span class="en">Reference</span><span class="de">Referenz</span></figcaption></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="skizze-form">
   <div class="in">
-    <div class="geteilt" style="grid-template-columns:3fr 5fr"><div class="text"><div class="head"><p class="label"><b>2</b><span class="en">New ideas</span><span class="de">Neue Ideen</span></p><h2><span class="en">From sketch to form</span><span class="de">Von der Skizze zur Form</span></h2></div></div><div class="media c2" style="grid-template-rows:repeat(2, minmax(0, 1fr))"><figure class="t t--skizze"><img src="../praesentation/bilder/s2_a1.jpg" alt="Skizze eines runden Sitzmöbels" loading="lazy"><figcaption><span class="en">Sketch</span><span class="de">Skizze</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_a2.jpg" alt="Rundes Sitzmöbel aus Holz" loading="lazy"><figcaption><span class="en">Form</span><span class="de">Form</span></figcaption></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s2_c1.jpg" alt="Skizze eines aufklappenden Sitzmöbels" loading="lazy"><figcaption><span class="en">Sketch</span><span class="de">Skizze</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_c2.jpg" alt="Sitzmöbel, das wie eine Blüte aufklappt" loading="lazy"><figcaption><span class="en">Form</span><span class="de">Form</span></figcaption></figure></div></div>
+    <div class="geteilt" style="grid-template-columns:3fr 5fr"><div class="text"><div class="head"><p class="label"><b>2</b><span class="en">New ideas</span><span class="de">Neue Ideen</span></p><h2><span class="en">From sketch to form</span><span class="de">Von der Skizze zur Form</span></h2></div></div><div class="media c2" style="grid-template-rows:repeat(2, minmax(0, 1fr))"><figure class="t t--skizze"><img src="../praesentation/bilder/s2_a1.webp" alt="Skizze eines runden Sitzmöbels"><figcaption><span class="en">Sketch</span><span class="de">Skizze</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_a2.webp" alt="Rundes Sitzmöbel aus Holz"><figcaption><span class="en">Form</span><span class="de">Form</span></figcaption></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s2_c1.webp" alt="Skizze eines aufklappenden Sitzmöbels"><figcaption><span class="en">Sketch</span><span class="de">Skizze</span></figcaption></figure><figure class="t "><img src="../praesentation/bilder/s2_c2.webp" alt="Sitzmöbel, das wie eine Blüte aufklappt"><figcaption><span class="en">Form</span><span class="de">Form</span></figcaption></figure></div></div>
   </div>
 </section>
 
@@ -79,6 +94,13 @@
   </div>
 </section>
 
+<section class="slide screen " id="box-referenzen">
+  <div class="in">
+    <div class="head"><p class="label"><b>4</b><span class="en">References</span><span class="de">Referenzen</span></p><h2><span class="en">The workspace in a box</span><span class="de">Der Arbeitsplatz in einer Box</span></h2></div>
+    <div class="media c5 media--unten" style="height:calc(530 * var(--u))"><figure class="t "><img src="../praesentation/bilder/s4_1.webp" alt="Referenz: Ordnungssystem für den Arbeitsplatz"></figure><figure class="t "><img src="../praesentation/bilder/s4_2.webp" alt="Referenz: Ordnungssystem für den Arbeitsplatz"></figure><figure class="t "><img src="../praesentation/bilder/s4_3.webp" alt="Referenz: Ordnungssystem für den Arbeitsplatz"></figure><figure class="t "><img src="../praesentation/bilder/s4_4.webp" alt="Referenz: Ordnungssystem für den Arbeitsplatz"></figure><figure class="t "><img src="../praesentation/bilder/s4_5.webp" alt="Referenz: Ordnungssystem für den Arbeitsplatz"></figure></div>
+  </div>
+</section>
+
 <section class="slide screen " id="wuensche">
   <div class="in">
     <div class="head"><p class="label"><b>3</b><span class="en">Needs</span><span class="de">Bedarf</span></p><h2><span class="en">Wishes and features</span><span class="de">Wünsche und Funktionen</span></h2></div>
@@ -86,65 +108,58 @@
   </div>
 </section>
 
-<section class="slide screen " id="box-referenzen">
-  <div class="in">
-    <div class="head"><p class="label"><b>4</b><span class="en">References</span><span class="de">Referenzen</span></p><h2><span class="en">The workspace in a box</span><span class="de">Der Arbeitsplatz in einer Box</span></h2></div>
-    <div class="media c5 media--unten" style="height:calc(530 * var(--u))"><figure class="t "><img src="../praesentation/bilder/s4_1.jpg" alt="Referenz: Ordnungssystem für den Arbeitsplatz" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s4_2.jpg" alt="Referenz: Ordnungssystem für den Arbeitsplatz" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s4_3.jpg" alt="Referenz: Ordnungssystem für den Arbeitsplatz" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s4_4.jpg" alt="Referenz: Ordnungssystem für den Arbeitsplatz" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s4_5.jpg" alt="Referenz: Ordnungssystem für den Arbeitsplatz" loading="lazy"></figure></div>
-  </div>
-</section>
-
 <section class="slide screen " id="box">
   <div class="in">
     <div class="head"><p class="label"><b>5</b><span class="en">Desk box</span><span class="de">Schreibtischbox</span></p><h2><span class="en">A box with a control panel</span><span class="de">Eine Box mit Bedienfeld</span></h2><p class="lead"><span class="en">In cardboard: charger, cable and mouse each get their place.</span><span class="de">In Pappe: Netzteil, Kabel und Maus bekommen ihren Platz.</span></p></div>
-    <div class="media media--unten" style="height:calc(520 * var(--u)); grid-template-columns:690fr 330fr 330fr 330fr"><figure class="t t--skizze"><img src="../praesentation/bilder/s5_1.jpg" alt="Skizze einer Box mit Fächern und Bedienfeld im Deckel" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s5_2.jpg" alt="Pappmodell mit Netzteil, Kabel und Maus" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s5_3.jpg" alt="Pappmodell, leer" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s5_4.jpg" alt="Pappmodell in der Hand" loading="lazy"></figure></div>
+    <div class="media media--unten" style="height:calc(520 * var(--u)); grid-template-columns:690fr 330fr 330fr 330fr"><figure class="t t--skizze"><img src="../praesentation/bilder/s5_1.webp" alt="Skizze einer Box mit Fächern und Bedienfeld im Deckel"></figure><figure class="t "><img src="../praesentation/bilder/s5_2.webp" alt="Pappmodell mit Netzteil, Kabel und Maus"></figure><figure class="t "><img src="../praesentation/bilder/s5_3.webp" alt="Pappmodell, leer"></figure><figure class="t "><img src="../praesentation/bilder/s5_4.webp" alt="Pappmodell in der Hand"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="box-vorbilder">
   <div class="in">
     <div class="head"><p class="label"><b>5</b><span class="en">Desk box</span><span class="de">Schreibtischbox</span></p><h2><span class="en">References: display, dial, buttons</span><span class="de">Referenzen: Anzeige, Drehrad, Tasten</span></h2></div>
-    <div class="media media--unten" style="height:calc(523 * var(--u)); grid-template-columns:523fr 785fr 392fr"><figure class="t "><img src="../praesentation/bilder/s5_5.jpg" alt="Kleines Gerät mit Punktanzeige und orangem Knopf auf einem Schreibtisch" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s5_6.jpg" alt="Mehrere kleine Geräte mit Punktanzeige und orangem Knopf" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s5_7.jpg" alt="Tischtelefon mit Tasten und Anzeige" loading="lazy"></figure></div>
+    <div class="media media--unten" style="height:calc(523 * var(--u)); grid-template-columns:523fr 785fr 392fr"><figure class="t "><img src="../praesentation/bilder/s5_5.webp" alt="Kleines Gerät mit Punktanzeige und orangem Knopf auf einem Schreibtisch"></figure><figure class="t "><img src="../praesentation/bilder/s5_6.webp" alt="Mehrere kleine Geräte mit Punktanzeige und orangem Knopf"></figure><figure class="t "><img src="../praesentation/bilder/s5_7.webp" alt="Tischtelefon mit Tasten und Anzeige"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="farbe">
   <div class="in">
-    <div class="geteilt" style="grid-template-columns:3fr 5fr"><div class="text"><div class="head"><p class="label"><b>6</b><span class="en">The device</span><span class="de">Das Gerät</span></p><h2><span class="en">One colour. The rest neutral.</span><span class="de">Eine Farbe. Der Rest neutral.</span></h2><p class="lead"><span class="en">Reference: CMF by Nothing.</span><span class="de">Referenz: CMF by Nothing.</span></p></div><div class="farben" aria-hidden="true"><i style="flex:8;background:#333333"></i><i style="flex:1;background:var(--orange)"></i></div></div><figure class="t t--ganz t--dunkel"><img src="../praesentation/bilder/s6_00.jpg" alt="Bildersuche: Produkte von CMF by Nothing in Grau mit einer Farbe" loading="lazy"></figure></div>
+    <div class="geteilt" style="grid-template-columns:3fr 5fr"><div class="text"><div class="head"><p class="label"><b>6</b><span class="en">The device</span><span class="de">Das Gerät</span></p><h2><span class="en">One colour. The rest neutral.</span><span class="de">Eine Farbe. Der Rest neutral.</span></h2><p class="lead"><span class="en">Reference: CMF by Nothing.</span><span class="de">Referenz: CMF by Nothing.</span></p></div><div class="farben" aria-hidden="true"><i style="flex:8;background:#333333"></i><i style="flex:1;background:var(--orange)"></i></div></div><figure class="t t--ganz t--dunkel"><img src="../praesentation/bilder/s6_00.webp" alt="Bildersuche: Produkte von CMF by Nothing in Grau mit einer Farbe"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="skizzen">
   <div class="in">
     <div class="head"><p class="label"><b>6</b><span class="en">The device</span><span class="de">Das Gerät</span></p><h2><span class="en">Sketching the device</span><span class="de">Das Gerät in Skizzen</span></h2></div>
-    <div class="media c4"><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a1.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a2.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a3.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a4.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a5.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b3.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b4.jpg" alt="Skizze des Geräts" loading="lazy"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b5.jpg" alt="Skizze des Geräts" loading="lazy"></figure></div>
+    <div class="media c4"><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a1.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a2.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a3.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a4.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_a5.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b3.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b4.webp" alt="Skizze des Geräts"></figure><figure class="t t--skizze"><img src="../praesentation/bilder/s6_b5.webp" alt="Skizze des Geräts"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="hand">
   <div class="in">
     <div class="head"><p class="label"><b>6</b><span class="en">The device</span><span class="de">Das Gerät</span></p><h2><span class="en">In the hand</span><span class="de">In der Hand</span></h2></div>
-    <div class="media c3"><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_b1.jpg" alt="Modell des Geräts in der Hand, darunter Skizzen" loading="lazy"></figure><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_b2.jpg" alt="Modell des Geräts in der Hand, darunter Skizzen" loading="lazy"></figure><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_c1.jpg" alt="Modell des Geräts in der Hand, darunter Skizzen" loading="lazy"></figure></div>
+    <div class="media c3"><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_b1.webp" alt="Modell des Geräts in der Hand, darunter Skizzen"></figure><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_b2.webp" alt="Modell des Geräts in der Hand, darunter Skizzen"></figure><figure class="t " style="--pos:50% 45%"><img src="../praesentation/bilder/s6_c1.webp" alt="Modell des Geräts in der Hand, darunter Skizzen"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="buttons">
   <div class="in">
     <div class="head"><p class="label"><b>6</b><span class="en">The device</span><span class="de">Das Gerät</span></p><h2><span class="en">Button functions</span><span class="de">Button-Funktionen</span></h2></div>
-    <div class="geteilt" style="grid-template-columns:5fr 3fr"><figure class="t t--skizze"><img src="../praesentation/bilder/s6_c2.jpg" alt="Beschriftete Skizze des Geräts mit Drehrad, Anzeige und Knöpfen" loading="lazy"></figure><ul class="zeilen"><li><b><span class="en">Rotary dial</span><span class="de">Drehrad</span></b><span><span class="en">zoom, scroll, enter</span><span class="de">zoomen, scrollen, bestätigen</span></span></li><li><b><span class="en">Haptic feedback</span><span class="de">Haptisches Feedback</span></b><span><span class="en">vibration when a task is done</span><span class="de">Vibration bei fertiger Aufgabe</span></span></li><li><b><span class="en">Visual feedback</span><span class="de">Visuelles Feedback</span></b><span><span class="en">for calls and e-mails</span><span class="de">bei Anrufen und E-Mails</span></span></li><li><b><span class="en">Display</span><span class="de">Display</span></b><span><span class="en">shows the essentials</span><span class="de">zeigt das Wesentliche</span></span></li><li><b><span class="en">3 main buttons</span><span class="de">3 Hauptbuttons</span></b><span><span class="en">assigned to different agents</span><span class="de">belegt mit verschiedenen Agenten</span></span></li></ul></div>
+    <div class="geteilt" style="grid-template-columns:5fr 3fr"><figure class="t t--skizze"><img src="../praesentation/bilder/s6_c2.webp" alt="Beschriftete Skizze des Geräts mit Drehrad, Anzeige und Knöpfen"></figure><ul class="zeilen"><li><b><span class="en">Rotary dial</span><span class="de">Drehrad</span></b><span><span class="en">zoom, scroll, enter</span><span class="de">zoomen, scrollen, bestätigen</span></span></li><li><b><span class="en">Haptic feedback</span><span class="de">Haptisches Feedback</span></b><span><span class="en">vibration when a task is done</span><span class="de">Vibration bei fertiger Aufgabe</span></span></li><li><b><span class="en">Visual feedback</span><span class="de">Visuelles Feedback</span></b><span><span class="en">for calls and e-mails</span><span class="de">bei Anrufen und E-Mails</span></span></li><li><b><span class="en">Display</span><span class="de">Display</span></b><span><span class="en">shows the essentials</span><span class="de">zeigt das Wesentliche</span></span></li><li><b><span class="en">3 main buttons</span><span class="de">3 Hauptbuttons</span></b><span><span class="en">assigned to different agents</span><span class="de">belegt mit verschiedenen Agenten</span></span></li></ul></div>
   </div>
 </section>
 
 <section class="slide screen " id="look">
   <div class="in">
     <div class="head"><p class="label"><b>7</b><span class="en">Look &amp; feel</span><span class="de">Look &amp; Feel</span></p><h2><span class="en">Look &amp; feel</span><span class="de">Look &amp; Feel</span></h2></div>
-    <div class="media media--unten" style="height:calc(497 * var(--u)); grid-template-columns:75fr 108fr 80fr 75fr"><figure class="t "><img src="../praesentation/bilder/s7_b1.jpg" alt="Referenz: Gerät in der Hand" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s7_b2.jpg" alt="Referenz: Gerät in der Hand" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s7_b3.jpg" alt="Referenz: Gerät in der Hand" loading="lazy"></figure><figure class="t "><img src="../praesentation/bilder/s7_b4.jpg" alt="Referenz: Gerät in der Hand" loading="lazy"></figure></div>
+    <div class="media media--unten" style="height:calc(497 * var(--u)); grid-template-columns:75fr 108fr 80fr 75fr"><figure class="t "><img src="../praesentation/bilder/s7_b1.webp" alt="Referenz: Gerät in der Hand"></figure><figure class="t "><img src="../praesentation/bilder/s7_b2.webp" alt="Referenz: Gerät in der Hand"></figure><figure class="t "><img src="../praesentation/bilder/s7_b3.webp" alt="Referenz: Gerät in der Hand"></figure><figure class="t "><img src="../praesentation/bilder/s7_b4.webp" alt="Referenz: Gerät in der Hand"></figure></div>
   </div>
 </section>
 
 <section class="slide screen " id="vision">
   <div class="in">
     <div class="head"><p class="label"><b>8</b>Vsion</p><h2><span class="en">Point instead of type.</span><span class="de">Zeigen statt tippen.</span></h2></div>
-    <div class="media c8" style="grid-template-rows:repeat(3, minmax(0, 1fr))"><figure class="t" style="grid-column:1 / 6; grid-row:1 / 4"><img src="../praesentation/bilder/vsion_gesamt.jpg" alt="Vsion: das Gerät mit orangem Drehrad" loading="lazy"></figure><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">In the room</span><span class="de">Im Raum</span></p><p><span class="en">Point at a cup and ask: what does it cost?</span><span class="de">Auf eine Tasse zeigen und fragen: Was kostet die?</span></p></div><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">On screen</span><span class="de">Am Bildschirm</span></p><p><span class="en">Point at an element and say: make it blue.</span><span class="de">Auf ein Element zeigen und sagen: Mach das blau.</span></p></div><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">Modular</span><span class="de">Modular</span></p><p><span class="en">A core with dial, camera and laser. Modules dock magnetically.</span><span class="de">Kern: Drehrad, Kamera, Laser. Module docken magnetisch an.</span></p></div></div>
+    <div class="media c8" style="grid-template-rows:repeat(3, minmax(0, 1fr))"><figure class="t" style="grid-column:1 / 6; grid-row:1 / 4"><img src="../praesentation/bilder/vsion_gesamt.webp" alt="Vsion: das Gerät mit orangem Drehrad"></figure><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">In the room</span><span class="de">Im Raum</span></p><p><span class="en">Point at a cup and ask: what does it cost?</span><span class="de">Auf eine Tasse zeigen und fragen: Was kostet die?</span></p></div><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">On screen</span><span class="de">Am Bildschirm</span></p><p><span class="en">Point at an element and say: make it blue.</span><span class="de">Auf ein Element zeigen und sagen: Mach das blau.</span></p></div><div class="t karte" style="grid-column:6 / 9"><p class="label"><span class="en">Modular</span><span class="de">Modular</span></p><p><span class="en">A core with dial, camera and laser. Modules dock magnetically.</span><span class="de">Kern: Drehrad, Kamera, Laser. Module docken magnetisch an.</span></p></div></div>
   </div>
 </section>
 
@@ -168,11 +183,12 @@
 
 <section class="slide screen voll film" id="film">
   <video class="film__technik" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/vsion_technik.mp4"></video>
-  <video class="film__video" loop playsinline preload="auto" poster="assets/video/vsion_film.jpg"
+  <video class="film__video" loop playsinline preload="none" poster="assets/video/vsion_film.jpg"
          aria-label="Vsion: das Gerät, seine Steckteile, wie es sich zerlegt und zusammensetzt, und zum Schluss klappt es zum V auf">
     <source src="assets/video/vsion_film.mp4" type="video/mp4">
   </video>
   <canvas class="film__blick" aria-hidden="true"></canvas>
+  <div class="film__lade" role="status"><div class="pixel pixel--lauf" data-pixel></div><p class="label"><span class="en">Loading film</span><span class="de">Film lädt</span></p></div>
   <button class="ton" data-ton aria-pressed="false" aria-label="Ton des Films" title="Ton (M)">
     <svg viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 8h3.5l4.5-4v13l-4.5-4H3z" fill="currentColor"/>
@@ -191,6 +207,24 @@
 
 </main>
 
+<script>
+  document.querySelectorAll('.film__lade [data-pixel]').forEach((p) => { if (!p.children.length) for (let i = 0; i < 21; i++) { const e = document.createElement('i'); e.style.setProperty('--i', i); p.append(e); } });
+  // Laden: jedes Bild der Folien laden und entpacken, dazu das 3D-Modell (deck.js meldet es mit data-ready). Danach blendet das Ladebild aus.
+  (() => {
+    const html = document.documentElement, bilder = [...document.querySelectorAll('main img')], gesamt = bilder.length + 1;
+    const punkte = [...document.querySelectorAll('[data-lade] [data-pixel] i')], prozent = document.querySelector('[data-prozent]');
+    let fertig = 0, zu = false;
+    const zeige = () => { const n = Math.round(fertig / gesamt * punkte.length);
+      punkte.forEach((p, i) => { p.className = i < n ? 'an' : i === n ? 'jetzt' : ''; }); prozent.textContent = Math.round(fertig / gesamt * 100); };
+    const schluss = () => { if (zu) return; zu = true; html.dataset.geladen = '1'; document.dispatchEvent(new CustomEvent('geladen')); };
+    const schritt = () => { fertig++; zeige(); if (fertig >= gesamt) setTimeout(schluss, 233); };
+    zeige();
+    bilder.forEach((b) => (b.complete ? Promise.resolve() : new Promise((r) => { b.addEventListener('load', r, { once: true }); b.addEventListener('error', r, { once: true }); }))
+      .then(() => (b.decode ? b.decode().catch(() => {}) : null)).then(schritt));
+    if (html.dataset.ready) schritt(); else new MutationObserver((_, o) => { if (html.dataset.ready) { o.disconnect(); schritt(); } }).observe(html, { attributes: true, attributeFilter: ['data-ready'] });
+    setTimeout(schluss, 34000);                    // spätestens dann zeigen, auch wenn etwas hängt
+  })();
+</script>
 <script type="module" src="../praesentation/deck.js"></script>
 </body>
 </html>

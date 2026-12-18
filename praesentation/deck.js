@@ -30,6 +30,7 @@ slides.forEach((s) => io.observe(s));
 zeige(0);
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!document.documentElement.dataset.geladen) { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) e.preventDefault(); return; }      // erst blättern, wenn alles geladen ist
   const k = e.key;
   if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(k)) { e.preventDefault(); gehe(aktiv + 1); }
   else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); gehe(aktiv - 1); }
@@ -53,21 +54,30 @@ const v2 = (await (await fetch('system-v2.json')).json()).mm;
 $$('[data-wordmark]').forEach((el) => { el.innerHTML = `${markV(m, el.dataset.wordmark === 'ruhig' ? 'currentColor' : ORANGE)}sion`; });
 
 // ── Film ──────────────────────────────────────────────
-// Läuft, solange seine Folie zu sehen ist, und beginnt dabei von vorn; mit Ton, wenn der Browser es zulässt (sonst stumm, Taste M).
+// Der Film lädt erst, wenn seine Folie aufgeblättert wird (vorher braucht die Seite ihn nicht); solange zeigt die Folie das Standbild
+// und eine Punktreihe. Er beginnt dabei von vorn; mit Ton, wenn der Browser es zulässt (sonst stumm, Taste M).
+// Das Blender-Video für den Durchblick kommt danach, sobald der Film läuft.
 {
   const folie = $('#film'), film = $('.film__video'), technik = $('.film__technik'), blick = $('.film__blick'), ton = $('[data-ton]');
   if (folie && film) {
     const zeigeTon = () => { ton?.setAttribute('aria-pressed', String(!film.muted)); };
     ton?.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) { film.volume = 0.9; film.play().catch(() => {}); } zeigeTon(); });
-    fetch(technik.dataset.src).then((r) => (r.ok ? r.blob() : null)).catch(() => null)
-      .then((b) => { technik.src = b ? URL.createObjectURL(b) : technik.dataset.src; });
-    if (document.documentElement.dataset.dots) startDurchblick(folie, film, technik, blick);
-    document.addEventListener('folie', (e) => {
-      if (e.detail === folie) {
-        film.currentTime = 0; film.muted = false; film.volume = 0.9;
-        film.play().catch(() => { film.muted = true; film.play().catch(() => {}); }).finally(zeigeTon);
-      } else if (!film.paused) film.pause();
-    });
+    const laedt = (an) => { if (an) folie.dataset.laedt = '1'; else delete folie.dataset.laedt; };
+    film.addEventListener('playing', () => laedt(false));
+    film.addEventListener('waiting', () => { if (slides[aktiv] === folie) laedt(true); });
+    film.addEventListener('playing', () => {                    // erst jetzt das zweite Video holen, in einem Stück
+      fetch(technik.dataset.src).then((r) => (r.ok ? r.blob() : null)).catch(() => null)
+        .then((b) => { technik.src = b ? URL.createObjectURL(b) : technik.dataset.src; });
+      if (document.documentElement.dataset.dots) startDurchblick(folie, film, technik, blick);
+    }, { once: true });
+    const starte = () => {
+      if (film.readyState < 3) laedt(true);
+      try { film.currentTime = 0; } catch {}
+      film.muted = false; film.volume = 0.9;
+      film.play().catch(() => { film.muted = true; film.play().catch(() => {}); }).finally(zeigeTon);
+    };
+    document.addEventListener('folie', (e) => { if (e.detail === folie) starte(); else { if (!film.paused) film.pause(); laedt(false); } });
+    if (slides[aktiv] === folie) starte();                      // die Seite wurde auf der Filmfolie neu geladen
   }
 }
 
